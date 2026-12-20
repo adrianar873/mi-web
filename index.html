@@ -2,13 +2,14 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/mi-web/favicon.svg" />
     <link rel="icon" type="image/png" href="/mi-web/favicon.png" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="theme-color" content="#0b1322" />
+    <meta name="theme-color" content="#f5f7fb" />
+    <meta name="color-scheme" content="light dark" />
     <meta name="description" content="Adrián Alves Rodríguez — developer &amp; tech enthusiast. Networks, systems, cybersecurity, IoT." />
     <title>Adrián Alves Rodríguez — developer &amp; tech enthusiast</title>
 
-    <!-- Open Graph / link previews -->
     <meta property="og:type" content="website" />
     <meta property="og:url" content="https://adrianar873.github.io/mi-web/" />
     <meta property="og:title" content="Adrián Alves Rodríguez — developer &amp; tech enthusiast" />
@@ -19,9 +20,19 @@
     <meta name="twitter:card" content="summary_large_image" />
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600;14..32,700;14..32,800&family=JetBrains+Mono:ital,wght@0,400;0,500;0,700;1,400&display=swap" rel="stylesheet">
-    <script type="module" crossorigin src="/mi-web/assets/index-DYjvFZp3.js"></script>
-    <link rel="stylesheet" crossorigin href="/mi-web/assets/index-DQRdqsdv.css">
+    <link href="https://fonts.googleapis.com/css2?family=DotGothic16&family=Geist+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <script>
+      (function () {
+        var saved = null;
+        try { saved = localStorage.getItem('theme'); } catch (e) {}
+        var theme = saved === 'dark' ? 'dark' : 'light';
+        document.documentElement.setAttribute('data-theme', theme);
+      })();
+    </script>
+    <script type="module" crossorigin src="/mi-web/assets/main-DZiv54lQ.js"></script>
+    <link rel="modulepreload" crossorigin href="/mi-web/assets/index-CobW69mV.js">
+    <link rel="stylesheet" crossorigin href="/mi-web/assets/index-B49qFVdL.css">
   </head>
   <body>
     <div id="root"></div>
