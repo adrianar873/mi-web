@@ -1,26 +1,31 @@
-import { CSSProperties } from 'react';
+import { contact, personal, sections } from '../data/content';
+import ThemeToggle from './ThemeToggle';
 
-// Order follows the reading order of the grid: left column first, then right.
-const links = [
-  { id: 'projects', label: 'projects', accent: 'var(--rust)' },
-  { id: 'experience', label: 'experience', accent: 'var(--gold)' },
-  { id: 'skills', label: 'skills', accent: 'var(--teal)' },
-  { id: 'contact', label: 'say hi', accent: 'var(--gold)' },
-];
+const github = contact.channels.find((channel) => channel.label === 'GitHub');
 
 export default function Nav() {
   return (
-    <nav className="nav-bar" aria-label="Sections">
-      {links.map((link) => (
-        <a
-          key={link.id}
-          className="nav-link"
-          href={`#${link.id}`}
-          style={{ '--nav-accent': link.accent } as CSSProperties}
-        >
-          {link.label}
-        </a>
-      ))}
-    </nav>
+    <header className="nav-bar">
+      <a href="#" className="logo">
+        <span className="logo-name">
+          <span className="logo-prompt" aria-hidden="true">&gt;_ </span>adrián.dev
+        </span>
+        <span className="sr-only">, {personal.name} — home</span>
+      </a>
+      <nav aria-label="Sections">
+        {sections.map((section) => (
+          <a key={section.id} className="nav-link" href={`#${section.id}`}>
+            {section.label}
+          </a>
+        ))}
+        {github && (
+          <a className="nav-link nav-gh" href={github.href} target="_blank" rel="noopener noreferrer">
+            GitHub <span aria-hidden="true">↗</span>
+            <span className="sr-only"> (opens in a new tab)</span>
+          </a>
+        )}
+        <ThemeToggle />
+      </nav>
+    </header>
   );
 }

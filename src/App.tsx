@@ -1,42 +1,37 @@
-import AsciiBg from './components/AsciiBg';
-import GrainBg from './components/GrainBg';
-import Frame from './components/Frame';
-import Hero from './components/Hero';
-import Bio from './components/Bio';
+import { useState } from 'react';
+import { useScrollReveal } from './hooks/useScrollReveal';
 import Nav from './components/Nav';
+import Hero from './components/Hero';
+import Intro from './components/Intro';
+import Bio from './components/Bio';
+import Now from './components/Now';
 import Projects from './components/Projects';
-import Skills from './components/Skills';
 import Experience from './components/Experience';
+import Skills from './components/Skills';
 import Contact from './components/Contact';
 import SiteFooter from './components/SiteFooter';
-import Footnote from './components/Footnote';
 
 export default function App() {
+  useScrollReveal('.block, .intro');
+  const [paused, setPaused] = useState(() => matchMedia('(prefers-reduced-motion: reduce)').matches);
+
   return (
     <>
-      <AsciiBg />
-      <GrainBg />
-      <div className="container">
-        <Frame>
-          <div className="hero-block">
-            <Hero />
-            <Bio />
-          </div>
-          <Nav />
-          <div className="grid">
-            <div className="col-main">
-              <Projects />
-              <Experience />
-            </div>
-            <div className="col-side">
-              <Skills />
-              <Contact />
-            </div>
-          </div>
-          <Footnote />
-          <SiteFooter />
-        </Frame>
-      </div>
+      <a className="skip" href="#main">Skip to content</a>
+      <Nav />
+      <main id="main">
+        <Hero paused={paused} />
+        <div className="home-grid">
+          <Intro />
+          <Bio />
+          <Now />
+        </div>
+        <Projects />
+        <Experience />
+        <Skills />
+        <Contact />
+      </main>
+      <SiteFooter paused={paused} onTogglePause={() => setPaused(!paused)} />
     </>
   );
 }

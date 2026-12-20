@@ -2,19 +2,26 @@ import { projects } from '../data/content';
 
 export default function Projects() {
   return (
-    <section className="section section--projects" id="projects">
-      <h2 className="section-header">Projects</h2>
-      <div className="section-body">
+    <section className="block" id="projects" aria-labelledby="projects-title">
+      <h2 className="section-header" id="projects-title">Projects</h2>
+      <p className="sub">Things I've built, broken and fixed again.</p>
+      <div className="rows rows-2col">
         {projects.map((project, projectIndex) => (
-          <div className="project" key={projectIndex}>
-            <a href={project.url} target="_blank" rel="noopener noreferrer">
-              <div>
-                <h3>{project.name}</h3>
-                <p>{project.desc}</p>
-              </div>
-              <span className="project-arrow" aria-hidden="true">↗</span>
-            </a>
-          </div>
+          <a className="row" key={project.name} href={project.url} target="_blank" rel="noopener noreferrer">
+            <div>
+              <strong>
+                <span className="row-num" aria-hidden="true">
+                  {String(projectIndex + 1).padStart(2, '0')}
+                </span>
+                {project.name}
+              </strong>
+              <p>{project.desc}</p>
+            </div>
+            <span className="row-meta">
+              {project.tags} <span aria-hidden="true">↗</span>
+            </span>
+            <span className="sr-only"> (opens in a new tab)</span>
+          </a>
         ))}
       </div>
     </section>

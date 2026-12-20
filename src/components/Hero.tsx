@@ -1,15 +1,17 @@
-import { personal } from '../data/content';
+import Scene from './Scene';
+import Hello from './Hello';
+import Mascot from './Mascot';
 
-export default function Hero() {
+export default function Hero({ paused }: { paused: boolean }) {
   return (
-    <div className="hero">
-      <h1>
-        {personal.name.split(' ').map((word) => (
-          <span className="hero-word" key={word}>
-            {word}
-          </span>
-        ))}
-      </h1>
-    </div>
+    <section className="hero" aria-label="Introduction">
+      <Scene paused={paused} />
+      <div className="hello-dock">
+        <div className="mascot-dock">
+          <Mascot scale={2} paused={paused} />
+        </div>
+        <Hello />
+      </div>
+    </section>
   );
 }
